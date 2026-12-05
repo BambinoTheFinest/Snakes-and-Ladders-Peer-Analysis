@@ -10,21 +10,31 @@ Game::Game()
 
 void Game::setup() 
 {
-    int numPlayers;
+    std::string input;
     std::cout << "Enter number of players (2-4): ";
-    std::cin >> numPlayers;
 
-    while (numPlayers < 2 || numPlayers > 4) 
+    while (true)
     {
+        if (!std::getline(std::cin, input))
+        {
+            std::exit(EXIT_SUCCESS);
+        }
+
+        if (input == "2" || input == "3" || input == "4")
+        {
+            break;
+        }
+
         std::cout << "Invalid. Enter 2-4 players: ";
-        std::cin >> numPlayers;
     }
+
+    int numPlayers = std::stoi(input);
 
     for (int i = 0; i < numPlayers; i++) 
     {
         std::string name;
         std::cout << "Enter player " << i + 1 << " name: ";
-        std::cin >> name;
+        std::getline(std::cin >> std::ws, name);
         players.push_back(Player(name));
     }
 }
@@ -44,7 +54,6 @@ void Game::play()
         {
             std::cout << "\n" << player.getName() << "'s turn.";
             std::cout << "\nPress enter to roll dice...";
-            std::cin.ignore();
             std::cin.get();
 
             int dice = rollDice();
